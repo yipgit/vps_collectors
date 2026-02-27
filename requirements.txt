@@ -1,0 +1,12 @@
+requests==2.31.0
+PyYAML==6.0.1
+dnspython==2.4.2
+beautifulsoup4==4.12.2
+SQLAlchemy==2.0.25
+Flask==3.0.0
+lxml==5.1.0
+paramiko>=3.4.0
+cloudscraper==1.2.71
+selenium==4.16.0
+undetected-chromedriver==3.5.5
+pyvirtualdisplay==3.0

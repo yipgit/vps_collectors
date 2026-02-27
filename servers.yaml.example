@@ -1,0 +1,83 @@
+# VPS Servers Configuration
+# Copy this file to servers.yaml and fill in your details
+
+vpss:
+  # ─── V.PS (REST API) ───────────────────────────────────────
+  # V.PS has a proper REST API. No special method config needed.
+  - hostname: tky.ezai.fun
+    vendor: vps
+    credentials:
+      api_url: https://vps.hosting/api
+      username: your@email.com
+      password: your-password
+      service_id: "12345"
+
+  # ─── RackNerd ──────────────────────────────────────────────
+  # Method priority (auto-detected):
+  #   1. solusvm_api  (if api_key + api_hash present)
+  #   2. vnstat_ssh   (if ssh_host present)
+  #   3. selenium     (fallback — requires Chrome)
+
+  # Option A: SolusVM API (fastest, most reliable)
+  # Get your key+hash from https://nerdvm.racknerd.com → API tab
+  - hostname: stl.ezai.fun
+    vendor: racknerd
+    # method: solusvm_api  # auto-detected when api_key present
+    credentials:
+      api_url: https://nerdvm.racknerd.com
+      api_key: YOUR_SOLUSVM_API_KEY
+      api_hash: YOUR_SOLUSVM_API_HASH
+
+  # Option B: SSH + vnstat
+  - hostname: stl.ezai.fun
+    vendor: racknerd
+    method: vnstat_ssh
+    bandwidth_limit_gb: 2000   # from your plan
+    reset_day: 1               # billing cycle reset day
+    credentials:
+      ssh_host: 1.2.3.4
+      ssh_user: root
+      ssh_key_path: ~/.ssh/id_rsa
+
+  # Option C: Selenium (legacy — requires Chrome in Docker)
+  - hostname: stl.ezai.fun
+    vendor: racknerd
+    method: selenium
+    credentials:
+      panel_url: https://my.racknerd.com
+      username: your@email.com
+      password: your-password
+
+  # ─── DMIT ──────────────────────────────────────────────────
+  # Default method: vnstat_ssh (no public API, Cloudflare blocks scraping)
+  - hostname: lax.ezai.fun
+    vendor: dmit
+    # method: vnstat_ssh  # default
+    bandwidth_limit_gb: 2000
+    reset_day: 1
+    credentials:
+      ssh_host: lax.ezai.fun    # or IP address
+      ssh_user: root
+      ssh_key_path: ~/.ssh/id_rsa
+
+  # DMIT Selenium fallback (legacy)
+  # - hostname: lax.ezai.fun
+  #   vendor: dmit
+  #   method: selenium
+  #   credentials:
+  #     portal_url: https://www.dmit.io/clientarea.php
+  #     username: your@email.com
+  #     password: your-password
+  #     service_id: "12345"
+
+  # ─── Hostdare ──────────────────────────────────────────────
+  # Default method: vnstat_ssh (Hostdare disables SolusVM API)
+  - hostname: loa.ezai.fun
+    vendor: hostdare
+    # method: vnstat_ssh  # default
+    bandwidth_limit_gb: 500
+    reset_day: 1
+    credentials:
+      ssh_host: loa.ezai.fun
+      ssh_user: root
+      ssh_key_path: ~/.ssh/id_rsa

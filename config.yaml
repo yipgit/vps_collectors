@@ -1,0 +1,34 @@
+# VPS Traffic Collector Configuration
+
+# Database configuration
+database:
+  path: data/bandwidth.db
+
+# DNS resolution settings
+dns:
+  cache_ttl: 3600  # Cache DNS results for 1 hour (in seconds)
+  timeout: 5       # DNS query timeout in seconds
+
+# API / collector settings
+api:
+  timeout: 30         # Request timeout in seconds
+  retry_attempts: 3
+  cache_ttl: 300      # Cache responses for 5 minutes (failed results only)
+  # Successful results are cached for 4 hours (hardcoded in base.py)
+
+# VPS configurations — loaded from external file
+vps_config_path: servers.yaml
+
+# Vendor enable/disable toggles
+vendors:
+  vps:
+    enabled: true
+
+  racknerd:
+    enabled: true
+
+  dmit:
+    enabled: true
+
+  hostdare:
+    enabled: true

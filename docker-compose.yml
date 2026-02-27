@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  vps-collector:
+    build: .
+    container_name: vps-collector
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount SSH keys directory (read-only for security)
+      - ./keys:/app/keys:ro
+
+      # Optional: Mount config files for easy updates without rebuilding
+      - ./servers.yaml:/app/servers.yaml:ro
+      - ./config.yaml:/app/config.yaml:ro
+
+      # Optional: Persist database
+      - ./data:/app/data
+
+    environment:
+      # Set timezone
+      - TZ=Asia/Shanghai
+      # Optional: Override config paths
+      # - CONFIG_PATH=/app/config.yaml
+      # - SERVERS_PATH=/app/servers.yaml
+
+    restart: unless-stopped
+
+    # Optional: Healthcheck
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:5000/api/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    # Optional: Resource limits
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.5'
+    #       memory: 512M
+    #     reservations:
+    #       cpus: '0.25'
+    #       memory: 256M

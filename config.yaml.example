@@ -1,0 +1,82 @@
+# VPS Traffic Collector Configuration
+# Copy this file to config.yaml and fill in your credentials
+
+# Application settings
+app:
+  host: 0.0.0.0
+  port: 5000
+  debug: false
+
+# Database configuration
+database:
+  path: data/bandwidth.db
+
+# DNS resolution settings
+dns:
+  cache_ttl: 3600  # Cache DNS results for 1 hour (in seconds)
+  timeout: 5  # DNS query timeout in seconds
+
+# API settings
+api:
+  timeout: 30  # API request timeout in seconds
+  retry_attempts: 3
+  cache_ttl: 300  # Cache API responses for 5 minutes (in seconds)
+
+# VPS configurations
+vpss:
+  # Example V.PS configuration
+  - hostname: your-server.v.ps
+    vendor: vps
+    credentials:
+      api_url: https://vps.hosting/api
+      username: your-email@example.com
+      password: your-password
+      # Alternative: use JWT token
+      # token: your-jwt-token
+
+  # Example racknerd configuration
+  - hostname: your-server.example.com
+    vendor: racknerd
+    credentials:
+      panel_url: https://panel.racknerd.com
+      port: 4085
+      api_key: your-api-key
+      api_pass: your-api-password
+      vps_id: "12345"  # Your VPS ID in Virtualizor
+
+  # Example DMIT configuration (web scraping)
+  - hostname: your-dmit-server.com
+    vendor: dmit
+    credentials:
+      portal_url: https://www.dmit.io/clientarea.php
+      username: your-username
+      password: your-password
+      service_id: "12345"  # Service ID from client area URL
+
+  # Example Hostdare configuration (SolusVM API)
+  - hostname: your-hostdare-server.com
+    vendor: hostdare
+    credentials:
+      panel_url: https://vps.hostdare.com
+      api_key: your-api-key
+      api_hash: your-api-hash
+      vps_id: "12345"  # Optional, will be auto-detected if not provided
+
+# Vendor-specific settings
+vendors:
+  vps:
+    enabled: true
+  
+  racknerd:
+    enabled: true
+    use_ssl_verify: true
+  
+  dmit:
+    enabled: true
+    use_ssl_verify: true
+    # Web scraping specific settings
+    user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  
+  hostdare:
+    enabled: true
+    use_ssl_verify: true
